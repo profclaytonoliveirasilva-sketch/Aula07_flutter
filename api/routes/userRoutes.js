@@ -32,4 +32,15 @@ router.post('/login',(req,res)=>{
         }
     });
 });
+
+router.get('/',(req,res)=>{
+    const sql = "select * from usuarios";
+
+    db.query(sql, (err,result)=>{
+        if (err) {
+            return res.status(500).json({erro:err});
+        }
+        res.status(200).json(result);
+    });
+});
 module.exports = router;
